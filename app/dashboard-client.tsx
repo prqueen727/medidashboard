@@ -575,7 +575,9 @@ export default function DashboardClient() {
         setSnapshots(savedSnapshots);
         setTrackedCompetitors(savedCompetitors);
         const todaySnapshot = savedSnapshots.find((snapshot) => snapshot.snapshot_date === today);
-        if (todaySnapshot) {
+        // 네이버 화면 구조가 바뀌어 병원명이 빈칸으로 저장된 오늘 기록은 다시 분석해 덮어쓴다
+        const hasBlankNames = todaySnapshot?.payload.competitors?.some((competitor) => !competitor.name?.trim());
+        if (todaySnapshot && !hasBlankNames) {
           setAnalysis(todaySnapshot.payload);
           setLoading(false);
         } else {
