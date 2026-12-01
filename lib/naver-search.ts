@@ -83,7 +83,8 @@ export function parsePlaces(html: string): PlaceItem[] {
     if (!/^\d+$/.test(placeId) || seen.has(docId) || docId.includes('_nad-')) return;
     seen.add(docId);
     const segment = html.slice(index, starts[position + 1]?.index ?? index + 8000);
-    const name = segment.match(/data-nlog-area="[^"]*\.list"[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>/)?.[1];
+    // 업체명 링크의 영역명이 .list → .result 로 바뀐 적이 있어 둘 다 허용 (첫 번째 링크가 업체명)
+    const name = segment.match(/data-nlog-area="[^"]*\.(?:list|result)"[^>]*>\s*<span[^>]*>([\s\S]*?)<\/span>/)?.[1];
     places.push({
       rank: places.length + 1,
       placeId,
